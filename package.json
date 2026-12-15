@@ -1,0 +1,88 @@
+{
+  "name": "jplay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Duplica la pantalla de tu iPhone o iPad en Windows",
+  "author": "Jonis",
+  "license": "GPL-3.0-or-later",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:native": "native\\build.cmd",
+    "icon": "electron scripts/make-icon.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "pack": "electron-builder --win --dir",
+    "dist": "electron-builder --win portable",
+    "store": "node scripts/store.cjs",
+    "store:logos": "electron scripts/store-logos.cjs",
+    "store:screenshots": "electron promo/render.cjs --export && node scripts/store-screenshots.cjs"
+  },
+  "build": {
+    "appId": "com.jonis.jplay",
+    "productName": "JPlay",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/bin/jplay-helper.exe",
+        "to": "jplay-helper.exe"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "signExecutable": false
+    },
+    "portable": {
+      "unpackDirName": "JPlay"
+    },
+    "appx": {
+      "applicationId": "JPlay",
+      "displayName": "JPlay - Screen Mirroring",
+      "languages": [
+        "es-ES",
+        "en-US",
+        "fr-FR",
+        "de-DE",
+        "sv-SE",
+        "ru-RU"
+      ],
+      "backgroundColor": "#180e16",
+      "capabilities": [
+        "internetClientServer",
+        "privateNetworkClientServer"
+      ],
+      "minVersion": "10.0.19045.0",
+      "maxVersionTested": "10.0.26200.0"
+    },
+    "toolsets": {
+      "winCodeSign": "1.1.0"
+    }
+  },
+  "dependencies": {
+    "ffmpeg-static": "5.3.0"
+  },
+  "devDependencies": {
+    "electron": "^44.4.5",
+    "electron-builder": "^26.15.3"
+  }
+}

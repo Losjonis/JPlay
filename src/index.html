@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self'; connect-src 'none'">
+<title>JPlay</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startup" class="startup" role="status" aria-live="polite" aria-label="JPlay">
+  <div class="startup-backdrop"></div>
+  <div class="startup-scene" id="startup-brand" hidden><img src="jonis-apps.png" alt="" width="104" height="104"><div class="startup-name">Jonis <span>Apps</span></div></div>
+  <div class="startup-scene" id="startup-product" hidden><img src="logo.svg" alt="" width="104" height="104"><div class="startup-name">J<span>Play</span></div></div>
+</div>
+
+<header class="toolbar" inert>
+  <div class="brand" title="JPlay"><img src="logo.svg" alt="JPlay" width="34" height="34"><span class="wordmark">J<span>Play</span></span></div>
+  <div id="status-pill" class="status-pill" data-state="starting"><i></i><span id="status-text">Iniciando…</span></div>
+  <div class="toolbar-end">
+    <button id="settings-btn" class="tool" aria-expanded="false" aria-controls="settings-panel" data-i18n="Ajustes">Ajustes</button>
+    <button id="help-btn" class="icon-button" data-i18n-title="Ayuda" title="Ayuda" aria-label="Ayuda"><svg data-icon="help"></svg></button>
+  </div>
+</header>
+
+<main inert>
+  <section class="viewer">
+    <div id="stage" class="stage">
+      <canvas id="screen" hidden></canvas>
+
+      <div id="idle" class="idle">
+        <div class="idle-card">
+          <div class="eyebrow"><span class="tiny-line"></span><span data-i18n="RECEPTOR AIRPLAY">RECEPTOR AIRPLAY</span></div>
+          <h1 id="idle-title"><span data-i18n="Duplica tu">Duplica tu</span> <em>iPhone</em> <span data-i18n="o">o</span> <em>iPad</em></h1>
+          <p class="intro" data-i18n="Sin cables y sin instalar nada en tu dispositivo. Solo tienen que estar en la misma red Wi-Fi.">Sin cables y sin instalar nada en tu dispositivo. Solo tienen que estar en la misma red Wi-Fi.</p>
+          <ol class="steps">
+            <li><span class="step-icon"><svg data-icon="control"></svg></span><span><strong data-i18n="Abre el Centro de control">Abre el Centro de control</strong><small data-i18n="Desliza desde la esquina superior derecha">Desliza desde la esquina superior derecha</small></span></li>
+            <li><span class="step-icon"><svg data-icon="mirror"></svg></span><span><strong data-i18n="Toca Duplicar pantalla">Toca Duplicar pantalla</strong><small data-i18n="El icono de dos rectángulos superpuestos">El icono de dos rectángulos superpuestos</small></span></li>
+            <li><span class="step-icon"><svg data-icon="cast"></svg></span><span><strong><span data-i18n="Elige">Elige</span> <em id="step-name">JPlay</em></strong><small data-i18n="Tu pantalla aparecerá aquí al instante">Tu pantalla aparecerá aquí al instante</small></span></li>
+          </ol>
+          <div class="idle-meta"><span id="network-line"></span><button id="rename-btn" class="text-link" data-i18n="Cambiar nombre">Cambiar nombre</button></div>
+        </div>
+      </div>
+
+      <div id="connecting" class="connecting" hidden><div class="spinner"></div><span id="connecting-text"></span></div>
+      <div id="paused" class="paused" hidden><svg data-icon="lock"></svg><span data-i18n="Pantalla del dispositivo en pausa">Pantalla del dispositivo en pausa</span></div>
+
+      <div id="overlay" class="overlay">
+        <span id="overlay-name" class="overlay-name"></span>
+        <div class="overlay-controls">
+          <button data-action="image" class="icon-button" data-i18n-title="Capturar imagen · P" title="Capturar imagen · P"><svg data-icon="image"></svg></button>
+          <button data-action="record" class="icon-button record-btn" data-i18n-title="Grabar vídeo · R" title="Grabar vídeo · R"><svg data-icon="record"></svg></button>
+          <button data-action="mute" class="icon-button mute-btn" data-i18n-title="Silenciar · M" title="Silenciar · M"><svg data-icon="volume"></svg></button>
+          <input data-volume type="range" min="0" max="100" value="80" data-i18n-title="Volumen" aria-label="Volumen">
+          <span class="separator"></span>
+          <button data-action="exit-fullscreen" class="tool"><span data-i18n="Salir">Salir</span> <kbd>Esc</kbd></button>
+        </div>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+      <div id="rec-badge" class="rec-badge" hidden><i></i><span id="rec-time">00:00</span></div>
+    </div>
+  </section>
+
+  <aside id="settings-panel" hidden>
+    <div class="settings-heading"><h2 data-i18n="Ajustes">Ajustes</h2><button id="close-settings" class="icon-button" data-i18n-title="Cerrar" aria-label="Cerrar"><svg data-icon="close"></svg></button></div>
+    <label for="name-input" data-i18n="Nombre del receptor">Nombre del receptor</label>
+    <div class="name-row"><input id="name-input" type="text" maxlength="40" autocomplete="off" spellcheck="false"><button id="name-save" class="small-primary" data-i18n="Guardar">Guardar</button></div>
+    <span class="hint" data-i18n="Es el nombre que verás en Duplicar pantalla">Es el nombre que verás en Duplicar pantalla</span>
+    <label for="quality" data-i18n="Calidad de imagen">Calidad de imagen</label>
+    <select id="quality">
+      <option value="720p60">720p · 60 fps</option>
+      <option value="1080p30">1080p · 30 fps</option>
+      <option value="1080p60">1080p · 60 fps</option>
+      <option value="1440p60">2K (1440p) · 60 fps</option>
+    </select>
+    <span class="hint" data-i18n="Se aplica en la próxima conexión">Se aplica en la próxima conexión</span>
+    <div class="divider"></div>
+    <label class="switch-row"><span data-i18n="Ajustar ventana a la imagen">Ajustar ventana a la imagen</span><input id="fit-window" type="checkbox" role="switch"></label>
+    <label class="switch-row"><span data-i18n="Pantalla completa al conectar">Pantalla completa al conectar</span><input id="fullscreen-connect" type="checkbox" role="switch"></label>
+    <label class="switch-row"><span data-i18n="Siempre encima">Siempre encima</span><input id="pin" type="checkbox" role="switch"></label>
+    <div class="divider"></div>
+    <div class="folder-actions"><button id="open-captures" data-i18n="Abrir capturas">Abrir capturas</button><button id="reannounce" data-i18n="Volver a anunciar">Volver a anunciar</button></div>
+    <p id="discovery-info" class="hint"></p>
+    <p class="about"><span>JPlay <span id="version"></span></span> · <span data-i18n="Software libre (GPL-3.0)">Software libre (GPL-3.0)</span></p>
+  </aside>
+</main>
+
+<footer inert>
+  <div class="connection-state"><i id="status-dot"></i><span id="device-name"></span><span id="stream-info"></span></div>
+  <div class="playback">
+    <button data-action="image" class="icon-button" data-i18n-title="Capturar imagen · P" title="Capturar imagen · P" disabled><svg data-icon="image"></svg></button>
+    <button data-action="record" class="icon-button record-btn" data-i18n-title="Grabar vídeo · R" title="Grabar vídeo · R" disabled><svg data-icon="record"></svg></button>
+    <span class="separator"></span>
+    <button data-action="mute" class="icon-button mute-btn" data-i18n-title="Silenciar · M" title="Silenciar · M"><svg data-icon="volume"></svg></button>
+    <input data-volume type="range" min="0" max="100" value="80" data-i18n-title="Volumen" aria-label="Volumen">
+    <output id="volume-label">80%</output>
+    <span class="separator"></span>
+    <button data-action="fit" class="icon-button" data-i18n-title="Ajustar ventana a la imagen" title="Ajustar ventana a la imagen" disabled><svg data-icon="fit"></svg></button>
+    <button data-action="fullscreen" class="icon-button" data-i18n-title="Pantalla completa · F" title="Pantalla completa · F"><svg data-icon="fullscreen"></svg></button>
+    <button data-action="disconnect" class="tool danger" data-i18n="Desconectar" disabled>Desconectar</button>
+  </div>
+</footer>
+
+<dialog id="help-dialog">
+  <button id="close-help" class="icon-button close" data-i18n-title="Cerrar" aria-label="Cerrar"><svg data-icon="close"></svg></button>
+  <h2 data-i18n="Ayuda">Ayuda</h2>
+  <p data-i18n="En el iPhone o iPad abre el Centro de control, toca Duplicar pantalla y elige este ordenador. Para terminar, toca Detener duplicación o pulsa Desconectar.">En el iPhone o iPad abre el Centro de control, toca Duplicar pantalla y elige este ordenador. Para terminar, toca Detener duplicación o pulsa Desconectar.</p>
+  <h3 data-i18n="¿No aparece JPlay?">¿No aparece JPlay?</h3>
+  <ul>
+    <li data-i18n="El ordenador y el dispositivo deben estar en la misma red Wi-Fi (no en la de invitados).">El ordenador y el dispositivo deben estar en la misma red Wi-Fi (no en la de invitados).</li>
+    <li data-i18n="Permite JPlay en el Firewall de Windows para redes privadas. Si la red figura como pública en Windows, cámbiala a privada.">Permite JPlay en el Firewall de Windows para redes privadas. Si la red figura como pública en Windows, cámbiala a privada.</li>
+    <li data-i18n="Desactiva las VPN en ambos dispositivos y pulsa Volver a anunciar en Ajustes.">Desactiva las VPN en ambos dispositivos y pulsa Volver a anunciar en Ajustes.</li>
+  </ul>
+  <p class="hint" data-i18n="Las apps con contenido protegido (Netflix, Disney+…) se ven en negro: es una restricción de Apple.">Las apps con contenido protegido (Netflix, Disney+…) se ven en negro: es una restricción de Apple.</p>
+  <p class="keys"><kbd>F</kbd> <span data-i18n="Pantalla completa">Pantalla completa</span> · <kbd>Esc</kbd> <span data-i18n="Salir">Salir</span> · <kbd>M</kbd> <span data-i18n="Silenciar">Silenciar</span> · <kbd>P</kbd> <span data-i18n="Imagen">Imagen</span> · <kbd>R</kbd> <span data-i18n="Grabar">Grabar</span></p>
+</dialog>
+
+<script src="i18n.js"></script>
+<script src="icons.js"></script>
+<script src="startup.js"></script>
+<script src="player.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

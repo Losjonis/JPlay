@@ -1,0 +1,7 @@
+node_modules/
+dist/
+native/obj/
+native/bin/
+third_party/
+*.log
+promo/out/
