@@ -10,7 +10,7 @@ Todo lo necesario para el envío en Partner Center, en el orden en que lo pide.
 | Fichas en 6 idiomas | `store\listing\es.md`, `en.md`, `fr.md`, `de.md`, `sv.md`, `ru.md` |
 | Capturas 1920×1080 por idioma | `store\screenshots\<idioma>\1-inicio.png` … `4-ajustes.png` |
 | Logotipos de la tienda | `store\logos\JPlay-300x300.png`, `150x150`, `71x71` |
-| Política de privacidad | `store\PRIVACY.md` (hay que publicarla en una URL pública) |
+| Política de privacidad | `PRIVACY.md`, publicada en https://github.com/Losjonis/JPlay/blob/main/PRIVACY.md |
 
 Para regenerarlo todo: `npm run store:logos`, `npm run store:screenshots` y `npm run store`.
 
@@ -44,9 +44,9 @@ Si no coincide, Partner Center rechaza el paquete al subirlo.
 ## 3. Propiedades
 
 - **Categoría:** Utilidades y herramientas.
-- **URL de la política de privacidad** (obligatoria, porque la app usa la red): publica `store\PRIVACY.md`, por ejemplo en el repositorio público de JPlay como hiciste con Jonis View. Antes rellena la fecha y el contacto marcados entre corchetes.
+- **URL de la política de privacidad** (obligatoria, porque la app usa la red): https://github.com/Losjonis/JPlay/blob/main/PRIVACY.md
 - **Sitio web:** https://jonisapps.com
-- **Contacto de soporte:** tu correo o la página de incidencias del repositorio.
+- **Contacto de soporte:** https://github.com/Losjonis/JPlay/issues (o tu correo).
 - **Requisitos del sistema:** en Mínimo marca Red. En las notas, en inglés:
   > Requires an iPhone or iPad with Screen Mirroring on the same local network as the PC.
 - **Declaraciones del producto:** no marques nada especial. La app no accede a datos de otros usuarios ni requiere cuenta.
@@ -83,7 +83,7 @@ Añade los idiomas español, inglés, francés, alemán, sueco y ruso. Partner C
 | Términos de licencia adicionales | Términos de licencia adicionales |
 | Desarrollado por | Jonis Apps |
 
-**Antes de enviar:** en «Términos de licencia adicionales» sustituye `[URL DEL REPOSITORIO PÚBLICO DE JPLAY]` por la dirección real del código fuente. La GPL-3.0 te obliga a ofrecerlo a quien reciba la app.
+El código fuente está publicado en https://github.com/Losjonis/JPlay, como exige la GPL-3.0, y su dirección ya va en «Términos de licencia adicionales».
 
 ## 7. Opciones de envío
 

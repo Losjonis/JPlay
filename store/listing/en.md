@@ -74,4 +74,4 @@ First release of JPlay: iPhone and iPad screen mirroring with picture and sound,
 © 2026 Jonis Apps. AirPlay, iPhone and iPad are trademarks of Apple Inc. JPlay is not affiliated with or endorsed by Apple.
 
 ## Additional license terms
-JPlay is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3 (GPL-3.0). It comes with no warranty. Full license: https://www.gnu.org/licenses/gpl-3.0.html. Source code: [JPLAY PUBLIC REPOSITORY URL]. It includes third-party components (UxPlay/PlayFair and FFmpeg) under their own licenses, listed in THIRD_PARTY_NOTICES.md inside the app.
+JPlay is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3 (GPL-3.0). It comes with no warranty. Full license: https://www.gnu.org/licenses/gpl-3.0.html. Source code: https://github.com/Losjonis/JPlay. It includes third-party components (UxPlay/PlayFair and FFmpeg) under their own licenses, listed in THIRD_PARTY_NOTICES.md inside the app.

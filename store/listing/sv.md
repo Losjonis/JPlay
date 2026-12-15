@@ -74,4 +74,4 @@ Första versionen av JPlay: skärmdubblering från iPhone och iPad med bild och 
 © 2026 Jonis Apps. AirPlay, iPhone och iPad är varumärken som tillhör Apple Inc. JPlay är inte anslutet till eller godkänt av Apple.
 
 ## Ytterligare licensvillkor
-JPlay är fri programvara: du kan sprida och ändra den enligt villkoren i GNU General Public License, version 3 (GPL-3.0). Den levereras utan garanti. Fullständig licens: https://www.gnu.org/licenses/gpl-3.0.html. Källkod: [URL TILL JPLAYS PUBLIKA REPOSITORY]. Innehåller komponenter från tredje part (UxPlay/PlayFair och FFmpeg) under egna licenser, listade i THIRD_PARTY_NOTICES.md i appen.
+JPlay är fri programvara: du kan sprida och ändra den enligt villkoren i GNU General Public License, version 3 (GPL-3.0). Den levereras utan garanti. Fullständig licens: https://www.gnu.org/licenses/gpl-3.0.html. Källkod: https://github.com/Losjonis/JPlay. Innehåller komponenter från tredje part (UxPlay/PlayFair och FFmpeg) under egna licenser, listade i THIRD_PARTY_NOTICES.md i appen.

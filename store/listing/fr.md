@@ -74,4 +74,4 @@ Première version de JPlay : recopie de l’écran de l’iPhone et de l’iPad 
 © 2026 Jonis Apps. AirPlay, iPhone et iPad sont des marques d’Apple Inc. JPlay n’est ni affilié à Apple ni approuvé par Apple.
 
 ## Termes de licence supplémentaires
-JPlay est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la Licence publique générale GNU, version 3 (GPL-3.0). Il est fourni sans aucune garantie. Licence complète : https://www.gnu.org/licenses/gpl-3.0.html. Code source : [URL DU DÉPÔT PUBLIC DE JPLAY]. Il inclut des composants tiers (UxPlay/PlayFair et FFmpeg) sous leurs propres licences, détaillés dans THIRD_PARTY_NOTICES.md dans l’app.
+JPlay est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la Licence publique générale GNU, version 3 (GPL-3.0). Il est fourni sans aucune garantie. Licence complète : https://www.gnu.org/licenses/gpl-3.0.html. Code source : https://github.com/Losjonis/JPlay. Il inclut des composants tiers (UxPlay/PlayFair et FFmpeg) sous leurs propres licences, détaillés dans THIRD_PARTY_NOTICES.md dans l’app.

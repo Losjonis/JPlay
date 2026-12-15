@@ -74,4 +74,4 @@ Erste Version von JPlay: Bildschirmsynchronisierung von iPhone und iPad mit Bild
 © 2026 Jonis Apps. AirPlay, iPhone und iPad sind Marken von Apple Inc. JPlay steht in keiner Verbindung zu Apple und wird nicht von Apple unterstützt.
 
 ## Zusätzliche Lizenzbedingungen
-JPlay ist freie Software: Du kannst sie unter den Bedingungen der GNU General Public License, Version 3 (GPL-3.0), weitergeben und verändern. Sie wird ohne jede Gewährleistung bereitgestellt. Vollständige Lizenz: https://www.gnu.org/licenses/gpl-3.0.html. Quellcode: [URL DES ÖFFENTLICHEN JPLAY-REPOSITORYS]. Enthält Komponenten Dritter (UxPlay/PlayFair und FFmpeg) unter ihren eigenen Lizenzen, aufgeführt in THIRD_PARTY_NOTICES.md in der App.
+JPlay ist freie Software: Du kannst sie unter den Bedingungen der GNU General Public License, Version 3 (GPL-3.0), weitergeben und verändern. Sie wird ohne jede Gewährleistung bereitgestellt. Vollständige Lizenz: https://www.gnu.org/licenses/gpl-3.0.html. Quellcode: https://github.com/Losjonis/JPlay. Enthält Komponenten Dritter (UxPlay/PlayFair und FFmpeg) unter ihren eigenen Lizenzen, aufgeführt in THIRD_PARTY_NOTICES.md in der App.

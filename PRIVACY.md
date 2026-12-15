@@ -1,6 +1,6 @@
 # JPlay — Privacy Policy
 
-Effective date: [PUBLICATION DATE] · Applies to JPlay for Windows, including the Microsoft Store version.
+Effective date: 15 December 2026 · Applies to JPlay for Windows, including the Microsoft Store version.
 
 [Español más abajo](#jplay--política-de-privacidad)
 
@@ -29,17 +29,17 @@ You can disconnect a device at any time from the app or from your iPhone or iPad
 
 ## Changes
 
-Updates to this policy are published in this file with a new effective date.
+Updates to this policy are published in this file with a new effective date. The history is visible in this repository.
 
 ## Contact
 
-Questions about privacy: [CONTACT: e-mail or issues page] · https://jonisapps.com
+Questions about privacy: open an issue at https://github.com/Losjonis/JPlay/issues or use the contact details at · https://jonisapps.com
 
 ---
 
 # JPlay — Política de privacidad
 
-Fecha de entrada en vigor: [FECHA DE PUBLICACIÓN] · Se aplica a JPlay para Windows, incluida la versión de Microsoft Store.
+Fecha de entrada en vigor: 15 de diciembre de 2026 · Se aplica a JPlay para Windows, incluida la versión de Microsoft Store.
 
 JPlay está publicada por Jonis Apps. Recibe la pantalla y el sonido de tu iPhone o iPad a través de tu red local y los muestra en tu ordenador. Jonis Apps no recoge, recibe, guarda ni vende datos personales a través de la app.
 
@@ -66,8 +66,8 @@ Puedes desconectar un dispositivo en cualquier momento desde la app o desde tu i
 
 ## Cambios
 
-Las actualizaciones de esta política se publican en este archivo con una nueva fecha de entrada en vigor.
+Las actualizaciones de esta política se publican en este archivo con una nueva fecha de entrada en vigor. El historial puede consultarse en este repositorio.
 
 ## Contacto
 
-Dudas sobre privacidad: [CONTACTO: correo o página de incidencias] · https://jonisapps.com
+Dudas sobre privacidad: abre una incidencia en https://github.com/Losjonis/JPlay/issues o usa los datos de contacto de · https://jonisapps.com
