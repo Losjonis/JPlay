@@ -89,9 +89,9 @@ El código fuente está publicado en https://github.com/Losjonis/JPlay, como exi
 
 ### Justificación de runFullTrust
 
-Partner Center la pide porque es una app de escritorio. Pega este texto:
+Partner Center la pide porque es una app de escritorio. Pega este texto (el campo admite 500 caracteres):
 
-> JPlay is an Electron Win32 desktop app. runFullTrust launches its executable, a small native helper that announces the receiver on the local network through the Windows DNS-SD API and handles the connection handshake, and a local FFmpeg process that decodes audio. It listens on the local network for screen mirroring from the user's own iPhone or iPad and shows picture and sound locally. Screenshots and recordings are saved only to a local folder chosen by the user. No data is uploaded to any server.
+> JPlay is an Electron Win32 desktop app. runFullTrust runs its executable, a native helper that announces the receiver on the local network (Windows DNS-SD API) and handles the connection handshake, and a local FFmpeg process that decodes audio. It receives screen mirroring from the user's own iPhone or iPad over the local network and shows it locally. Screenshots and recordings are saved only to a folder the user chooses. No data is uploaded.
 
 ### Notas para la certificación
 
